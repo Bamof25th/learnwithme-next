@@ -34,6 +34,9 @@ function LoginForm() {
         <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         <label>Password</label>
         <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        <p className="center" style={{ marginTop: -6, marginBottom: 12 }}>
+          <Link href="/forgot-password" className="muted" style={{ fontSize: 13 }}>Forgot password?</Link>
+        </p>
         {error && <p className="error">{error}</p>}
         <button className="btn" disabled={busy} style={{ width: '100%' }}>
           {busy ? 'Logging in…' : 'Log in'}

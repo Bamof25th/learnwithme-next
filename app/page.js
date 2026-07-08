@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Carousel from '@/components/Carousel';
 
 export default function HomePage() {
   const [user, setUser] = useState(undefined);
@@ -45,15 +46,41 @@ export default function HomePage() {
 
   if (!user) {
     return (
-      <div className="card center" style={{ marginTop: 60 }}>
-        <h1>Turn any PDF into a quiz</h1>
-        <p className="muted" style={{ marginBottom: 20 }}>
-          Upload your study material, get AI-generated questions, and test yourself.
-        </p>
-        <div className="row" style={{ justifyContent: 'center' }}>
-          <Link className="btn" href="/signup">Get started</Link>
-          <Link className="btn secondary" href="/login">Log in</Link>
+      <div className="hero">
+        <div className="hero-inner">
+          <span className="eyebrow">AI-powered studying</span>
+          <h1>Turn any PDF into a quiz</h1>
+          <p className="lead">
+            Upload your study material, get AI-generated multiple-choice questions, and test yourself — instantly.
+          </p>
+          <div className="row" style={{ justifyContent: 'center' }}>
+            <Link className="btn" href="/signup">Get started free</Link>
+            <Link className="btn secondary" href="/login">Log in</Link>
+          </div>
         </div>
+
+        <Carousel>
+          <div className="feature-slide">
+            <span className="feature-icon">📄</span>
+            <h3>Upload any PDF</h3>
+            <p>Drop in lecture notes, textbooks, or research papers — no formatting needed.</p>
+          </div>
+          <div className="feature-slide">
+            <span className="feature-icon">✨</span>
+            <h3>AI builds your quiz</h3>
+            <p>We read the material and generate targeted multiple-choice questions in seconds.</p>
+          </div>
+          <div className="feature-slide">
+            <span className="feature-icon">🎯</span>
+            <h3>Test yourself</h3>
+            <p>Answer at your own pace and get instant feedback with explanations.</p>
+          </div>
+          <div className="feature-slide">
+            <span className="feature-icon">📈</span>
+            <h3>Track your progress</h3>
+            <p>Revisit past quizzes and attempts to see how your understanding improves.</p>
+          </div>
+        </Carousel>
       </div>
     );
   }
